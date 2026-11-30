@@ -4,7 +4,6 @@
    ════════════════════════════════════════════════════════════ */
 
 /* ── Config ── */
-const SC_FIRESTORE = 'https://firestore.googleapis.com/v1/projects/wtc-saloncoureurs/databases/(default)/documents';
 const SC_SEIZOEN_DOEL = 40000;
 
 /* Vaste ticker-items — hier handmatig bij te werken per editie */
@@ -26,17 +25,14 @@ function scHaalStats() {
   if (_scStatsPromise) return _scStatsPromise;
   _scStatsPromise = (async () => {
     try {
-      const res = await fetch(`${SC_FIRESTORE}/stats?pageSize=50`);
-      if (!res.ok) return null;
-      const data = await res.json();
-      const docs = data.documents || [];
-      let totaal = 0, leider = null;
-      docs.forEach(doc => {
-        const f = doc.fields || {};
-        const km = parseFloat(f.totalKm?.doubleValue || f.totalKm?.integerValue || 0);
+      if (!window.SaloncoureursStats) return null;
+      const leden = await window.SaloncoureursStats.fetch();
+      let totaal = 0;
+      let leider = null;
+      leden.forEach((lid) => {
+        const km = lid.km || 0;
         totaal += km;
-        const naam = f.firstname?.stringValue || '';
-        if (naam && (!leider || km > leider.km)) leider = { naam, km };
+        if (!leider || km > leider.km) leider = { naam: lid.naam, km };
       });
       return { totaal, pct: Math.min((totaal / SC_SEIZOEN_DOEL) * 100, 100), leider };
     } catch (e) {
