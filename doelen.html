@@ -185,18 +185,13 @@
     </section>
   </main>
 
-  <footer class="site-footer">De Saloncoureurs &copy; 2026 · Samen sterk, op en naast de fiets</footer>
+  <footer class="site-footer">De Saloncoureurs &copy; 2026 · Samen sterk, op en naast de fiets · <a href="privacy.html">Privacyverklaring</a></footer>
 </div>
 
+<script src="firestore-stats.js"></script>
 <script src="sc-animaties.js"></script>
 <script>
-const FIRESTORE_BASE = 'https://firestore.googleapis.com/v1/projects/wtc-saloncoureurs/databases/(default)/documents';
 const SEIZOEN_DOEL = 40000;
-
-function firestoreGetal(field) {
-  if (!field) return 0;
-  return Number(field.doubleValue ?? field.integerValue ?? 0) || 0;
-}
 
 async function laadKilometerdoel() {
   const valueEl = document.getElementById('kmValue');
@@ -207,13 +202,8 @@ async function laadKilometerdoel() {
   const errorEl = document.getElementById('kmError');
 
   try {
-    const response = await fetch(`${FIRESTORE_BASE}/stats?pageSize=50`);
-    if (!response.ok) throw new Error('Stats ophalen mislukt');
-
-    const data = await response.json();
-    const totaalKm = (data.documents || []).reduce((som, document) => {
-      return som + firestoreGetal(document.fields?.totalKm);
-    }, 0);
+    const leden = await window.SaloncoureursStats.fetch();
+    const totaalKm = leden.reduce((som, lid) => som + lid.km, 0);
 
     const afgerond = Math.round(totaalKm);
     const percentage = Math.min((afgerond / SEIZOEN_DOEL) * 100, 100);

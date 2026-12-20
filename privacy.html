@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Privacyverklaring van WTC Saloncoureurs over het gebruik van Strava-gegevens voor de clubtracker.">
+<title>De Saloncoureurs — Privacyverklaring</title>
+<link rel="stylesheet" href="stijl.css">
+<style>
+  .privacy-page { max-width: 860px; margin: 0 auto; padding: 32px 18px 56px; }
+  .privacy-heading { margin-bottom: 24px; }
+  .privacy-heading h1 { font-family: var(--serif); font-size: 34px; color: var(--text); }
+  .privacy-heading p { color: var(--text2); margin-top: 6px; }
+  .privacy-section { padding: 18px 0; border-top: 1px solid var(--border2); }
+  .privacy-section h2 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
+  .privacy-section p, .privacy-section li { color: var(--text2); line-height: 1.7; }
+  .privacy-section ul { padding-left: 22px; margin-top: 8px; }
+  .privacy-section a { color: var(--blue-fg); }
+  @media (max-width: 600px) { .privacy-heading h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.png" class="sc-crest" style="width:28px;height:28px;object-fit:contain;" alt="Logo"> De Saloncoureurs</a>
+    <div class="nav-links"><a href="index.html">Homepage</a><a href="kalender.html">Kalender</a><a href="leden.html">Leden</a><a href="statuten.html">Statuten</a><a href="galerij.html">Galerij</a><a href="tracker.html">Tracker</a><a href="doelen.html">Doelstellingen</a></div>
+    <button class="nav-burger" type="button" onclick="toggleMenu()" aria-label="Menu openen">☰</button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu"><a href="index.html">Homepage</a><a href="kalender.html">Kalender</a><a href="leden.html">Leden</a><a href="statuten.html">Statuten</a><a href="galerij.html">Galerij</a><a href="tracker.html">Tracker</a><a href="doelen.html">Doelstellingen</a></div>
+</nav>
+<main class="privacy-page">
+  <header class="privacy-heading">
+    <h1>Privacyverklaring</h1>
+    <p>Laatst bijgewerkt: 7 december 2026</p>
+  </header>
+
+  <section class="privacy-section">
+    <h2>Wie beheert je gegevens?</h2>
+    <p>WTC Saloncoureurs beheert de gegevens die via de clubtracker worden verwerkt. Vragen of verzoeken over je gegevens kun je sturen via <a href="https://www.instagram.com/wtcsaloncoureurs/" target="_blank" rel="noopener noreferrer">het Instagram-account van de club</a>.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Welke gegevens gebruiken we?</h2>
+    <p>Als je je Strava-account koppelt, verwerken we je Strava-athlete-ID, naam, OAuth-toestemming en beveiligde OAuth-tokens. Voor de clubrangschikking halen we je fietsactiviteiten op en bewaren we alleen samenvattende seizoensstatistieken, zoals kilometers, hoogtemeters, aantal ritten, snelheidsrecords en de datum van je laatste rit. We bewaren geen GPS-routes of volledige activiteitgegevens.</p>
+    <p>Strava stuurt webhookmeldingen over activiteiten en het intrekken van toestemming. We bewaren de noodzakelijke meldingsmetadata maximaal 30 dagen voor verwerking en foutopsporing.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Waarom gebruiken we die gegevens?</h2>
+    <p>De gegevens worden uitsluitend gebruikt voor de clubtracker, de interne en publieke clubrangschikking en de gezamenlijke kilometerdoelstelling. We verkopen geen gegevens en gebruiken ze niet voor advertenties.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Wat is zichtbaar?</h2>
+    <p>De naam en samenvattende statistieken in de collectie <code>stats</code> zijn publiek zichtbaar op de website. Activiteitsnamen, routes, GPS-coördinaten en ruwe Strava-activiteitrecords worden niet op de website gepubliceerd.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Waar en hoe lang bewaren we gegevens?</h2>
+    <p>OAuth-tokens en ledengegevens worden server-side opgeslagen in Firebase/Google Cloud en zijn niet publiek leesbaar. Samenvattende clubstatistieken zijn publiek leesbaar. We bewaren OAuth-tokens zolang de koppeling actief is. Als je Strava-toestemming intrekt, verwijderen we de tokens en je statistieken. Als de koppeling blijvend ongeldig is en niet binnen 30 dagen wordt hersteld, verwijderen we je ledenrecord en statistieken. Een periode zonder nieuwe ritten leidt op zichzelf niet tot verwijdering.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Toestemming intrekken en gegevens verwijderen</h2>
+    <p>Je kunt de koppeling op elk moment intrekken via de instellingen voor gekoppelde apps in Strava. De app ontvangt dan een melding en verwijdert je tokens en statistieken uit de clubtracker. Je kunt ook via het clubaccount hierboven een verzoek tot inzage, correctie of verwijdering indienen.</p>
+  </section>
+
+  <section class="privacy-section">
+    <h2>Diensten van derden</h2>
+    <p>Voor het ophalen van Strava-gegevens gebruiken we de Strava API. Firebase/Google Cloud wordt gebruikt voor serverfuncties en opslag. Deze diensten verwerken gegevens alleen om de clubtracker te laten werken.</p>
+  </section>
+</main>
+<footer class="site-footer">De Saloncoureurs &copy; 2026 · <a href="privacy.html">Privacyverklaring</a></footer>
+<script src="sc-animaties.js"></script>
+</body>
+</html>

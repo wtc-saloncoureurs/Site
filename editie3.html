@@ -347,9 +347,10 @@
 
   </div>
 
-  <footer class="site-footer">De Saloncoureurs &copy; 2026 · Site · Plaagstoten met liefde geschreven</footer>
+  <footer class="site-footer">De Saloncoureurs &copy; 2026 · Site · Plaagstoten met liefde geschreven · <a href="privacy.html">Privacyverklaring</a></footer>
 </div>
 
+<script src="firestore-stats.js"></script>
 <script src="sc-animaties.js"></script>
 <script>
 function checkAnswer(el) {
@@ -367,17 +368,12 @@ function checkAnswer(el) {
 
 (async () => {
   try {
-    const res = await fetch('https://firestore.googleapis.com/v1/projects/wtc-saloncoureurs/databases/(default)/documents/stats?pageSize=50');
-    if (!res.ok) return;
-    const data = await res.json();
-    const docs = data.documents || [];
-    const totaal = docs.reduce((som, doc) => {
-      const f = doc.fields || {};
-      return som + parseFloat(f.totalKm?.doubleValue || f.totalKm?.integerValue || 0);
-    }, 0);
+    const leden = await window.SaloncoureursStats.fetch().catch(() => null);
+    if (!leden) return;
+    const som = leden.reduce((totaal, lid) => totaal + lid.km, 0);
     const doel = 40000;
-    const pct = Math.min((totaal / doel) * 100, 100);
-    const afgerond = Math.round(totaal);
+    const pct = Math.min((som / doel) * 100, 100);
+    const afgerond = Math.round(som);
 
     document.getElementById('seizoen-km').innerHTML =
       `${afgerond.toLocaleString('nl-BE')} <span class="stat-unit">/ 40.000 km</span>`;
