@@ -15,12 +15,20 @@
     return typeof field?.stringValue === 'string' ? field.stringValue : null;
   }
 
+  function athleteIdValue(field) {
+    if (!field) return null;
+    if (field.stringValue != null) return field.stringValue;
+    if (field.integerValue != null) return String(field.integerValue);
+    if (field.doubleValue != null) return String(field.doubleValue);
+    return null;
+  }
+
   function parseStatsDocument(document) {
     const f = document.fields || {};
     const firstName = stringValue(f.firstname) || '';
     const lastName = stringValue(f.lastname) || '';
     return {
-      athleteId: numberValue(f.athleteId) || null,
+      athleteId: athleteIdValue(f.athleteId),
       naam: firstName,
       firstname: firstName,
       lastname: lastName,
